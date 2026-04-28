@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة الاختبار</title>
+
+<!-- خطوط وأيقونات -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* زرار المينيو */
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* NAVBAR التجاوب */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:60px;
+        right:0;
+        background:rgba(0,0,0,0.9);
+        width:240px;
+        height:100vh;
+        flex-direction:column;
+        gap:15px;
+        padding:25px 15px;
+        transform:translateX(100%);
+        transition:0.3s;
+    }
+
+    .nav-links.open{
+        transform:translateX(0);
+    }
+
+    .nav-links a{
+        width:100%;
+        text-align:right;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <!-- زرار المينيو -->
+    <button class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="nav-links">
+        <a href="modules.html">الموديولات</a>
+        <a href="goals.html">الاهداف</a>
+        <a href="activities.html">الانشطه</a>
+        <a href="exam.html">الاختبار</a>
+        <a href="skills.html">المهارات</a>
+        <a href="instructions.html">التعليمات</a>
+        <a href="contact us.html">التواصل</a>
+        <a href="index.html">الصفحة الرئيسية</a>
+    </div>
+
+    <div class="left-box">
+        <span>website</span>
+        <span class="icon"><i class="fa-solid fa-globe"></i></span>
+    </div>
+
+</div>
+
+<!-- محتوى الصفحة -->
+<div style="text-align:center; margin-top:120px; color:white;">
+    <p>مرحباً بك في صفحة الاختبار الخاصة بنا!</p>
+    <p>نتمنى لك تجربة ممتعة ونتائج رائعة.</p>
+
+    <div style="margin-top:30px;">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScP-wp5hlWk74yxyK-qHtJBlVznqsVeHrjfWRojMZcCi391SA/viewform?usp=dialog" 
+           target="_blank" 
+           style="text-decoration:none; background-color:#ffcc00; color:#000; padding:15px 30px; font-size:20px; border-radius:10px; font-weight:bold;">
+            الدخول على الاختبار
+        </a>
+    </div>
+</div>
+
+<script>
+function toggleMenu(){
+    document.querySelector(".nav-links").classList.toggle("open");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أهداف الموديول الرابع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    *{margin:0; padding:0; box-sizing:border-box;}
+
+    body{
+      font-family:"Cairo",sans-serif;
+      background:url('background.png') no-repeat center center fixed;
+      background-size:cover;
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+    .navbar{
+      width:100%;
+      background:#0b4a78;
+      padding:15px 25px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      right:0;
+      z-index:1000;
+      box-shadow:0 4px 15px rgba(0,0,0,0.25);
+    }
+
+    .left-box{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-shrink:0;
+    }
+
+    .left-box span{
+      background:#1B4680;
+      padding:8px 14px;
+      border-radius:10px;
+      color:white;
+      font-size:20px;
+      font-weight:700;
+      border:1px solid rgba(255,255,255,0.15);
+      transition:0.3s ease-in-out;
+      cursor:pointer;
+      position:relative;
+    }
+
+    .left-box span::after{
+      content:"";
+      position:absolute;
+      bottom:6px;
+      left:14px;
+      width:0;
+      height:2px;
+      background:#f4c430;
+      border-radius:4px;
+      transition:0.3s;
+    }
+
+    .left-box span:hover{
+      background:rgba(244,196,48,0.18);
+      border-color:rgba(244,196,48,0.45);
+      color:#ffe7a0;
+      box-shadow:0 0 12px rgba(244,196,48,0.45);
+      letter-spacing:1px;
+    }
+
+    .left-box span:hover::after{ width:60%; }
+
+    .left-box .icon{
+      background:#1B4680;
+      padding:8px 12px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.15);
+      font-size:22px;
+      transition:0.3s ease-in-out;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+    }
+
+    .left-box .icon:hover{
+      background:rgba(244,196,48,0.2);
+      border-color:rgba(244,196,48,0.45);
+      color:#ffe28c;
+      box-shadow:0 0 12px rgba(244,196,48,0.45);
+    }
+
+    .menu-toggle{
+      display:none;
+      background:#0d5e99;
+      color:white;
+      border:none;
+      padding:10px 14px;
+      font-size:22px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .menu-toggle:hover{ background:#f5d44a; color:black; }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .nav-links a,
+    .nav-main{
+      color:white;
+      text-decoration:none;
+      font-size:18px;
+      padding:10px 16px;
+      border-radius:10px;
+      transition:0.3s;
+      background:#0d5e99;
+      display:inline-block;
+      cursor:pointer;
+    }
+
+    .nav-links a:hover,
+    .nav-main:hover{ background:#f5d44a; color:black; }
+
+    .dropdown-nav{ position:relative; }
+    .dropdown-nav-menu{
+      position:absolute;
+      top:58px;
+      right:0;
+      width:250px;
+      background:#1B4680;
+      border-radius:15px;
+      padding:15px;
+      display:none;
+      box-shadow:0 0 20px rgba(0,0,0,0.35);
+      animation:fadeInMenu .25s ease-in-out;
+      z-index:999;
+    }
+
+    .dropdown-nav:hover .dropdown-nav-menu{ display:block; }
+
+    @keyframes fadeInMenu{
+      from{opacity:0; transform:translateY(5px);}
+      to{opacity:1; transform:translateY(0);}
+    }
+
+    .module-nav{
+      background:#0d5e99;
+      padding:12px;
+      border-radius:10px;
+      margin-bottom:10px;
+      cursor:pointer;
+      color:white;
+      font-weight:bold;
+      transition:0.3s;
+      text-align:center;
+    }
+
+    .module-nav:hover{ background:#f5d44a; color:black; }
+
+    /* CONTENT */
+    .goals-box{
+      width:min(90%, 1000px);
+      margin:130px auto 40px;
+      background:rgba(0,0,0,0.55);
+      padding:40px 30px;
+      border-radius:20px;
+      color:white;
+      backdrop-filter:blur(3px);
+      box-shadow:0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .goals-title{
+      font-size:32px;
+      text-align:center;
+      font-weight:bold;
+      color:#ffd44d;
+      margin-bottom:25px;
+      border-bottom:3px solid #ffd44d;
+      padding-bottom:10px;
+    }
+
+    ul{ line-height:2.1; font-size:20px; padding-right:20px; }
+
+    a.back{
+      display:block;
+      margin:30px auto 0;
+      width:220px;
+      text-align:center;
+      padding:12px;
+      background:#0b4a78;
+      color:white;
+      border-radius:12px;
+      text-decoration:none;
+      transition:0.3s;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    a.back:hover{ background:#f5d44a; color:black; }
+
+    @media (max-width: 900px){
+      .menu-toggle{ display:block; }
+      .nav-links{
+        position:absolute;
+        top:85px;
+        right:18px;
+        left:18px;
+        background:#0f4f80;
+        border-radius:18px;
+        padding:18px;
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:12px;
+        box-shadow:0 10px 30px rgba(0,0,0,0.35);
+      }
+      .nav-links.show{ display:flex; }
+      .nav-links a,
+      .nav-main{ width:100%; text-align:center; font-size:20px; padding:14px 12px; }
+      .dropdown-nav-menu{
+        position:static;
+        width:100%;
+        margin-top:10px;
+        display:none;
+        background:#0c3f68;
+        box-shadow:none;
+        padding:12px;
+      }
+      .dropdown-nav.active .dropdown-nav-menu{ display:block; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="modules.html">الموديولات</a>
+
+    <div class="dropdown-nav" id="goalsDropdown">
+      <button class="nav-main" id="goalsBtn">الأهداف ▾</button>
+      <div class="dropdown-nav-menu">
+        <div class="module-nav" onclick="location.href='module1-goals.html'">الموديول الأول</div>
+        <div class="module-nav" onclick="location.href='module2-goals.html'">الموديول الثاني</div>
+        <div class="module-nav" onclick="location.href='module3-goals.html'">الموديول الثالث</div>
+        <div class="module-nav" onclick="location.href='module4-goals.html'">الموديول الرابع</div>
+      </div>
+    </div>
+
+    <a href="activities.html">الأنشطة</a>
+    <a href="exam.html">الاختبار</a>
+    <a href="skills.html">المهارات</a>
+    <a href="instructions.html">التعليمات</a>
+    <a href="contact us.html">التواصل</a>
+    <a href="index.html">الصفحة الرئيسية</a>
+  </div>
+
+  <div class="left-box">
+    <span>website</span>
+    <span class="icon"><i class="fa-solid fa-globe"></i></span>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="goals-box">
+  <div class="goals-title">أهداف الموديول الرابع</div>
+
+  <ul>
+    <li>الهدف 1: أن يقوم الطالب بإضافة الفهارس داخل المستندات باستخدام الأدوات التلقائية المتاحة، بما يضمن إنشاء فهرس منظم وواضح يعكس تسلسل محتوى العمل.</li>
+    <li>الهدف 2: أن يقوم المتعلم بربط العناوين الرئيسية والفرعية بالصفحات بشكل تفاعلي، وذلك من خلال استخدام أنماط العناوين وإعداد الروابط الداخلية بما يسهل التنقل داخل المستند.</li>
+    <li>الهدف 3: أن يقوم المتعلم بتعديل الفهارس وتحديثها وترتيبها وفق التغييرات التي تطرأ على محتوى المستند، مع التحكم في مستويات الفهرس وشكله النهائي لضمان إخراج مستند احترافي متكامل.</li>
+  </ul>
+
+  <a class="back" href="goals.html">عودة للأهداف</a>
+</div>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+  const goalsDropdown = document.getElementById("goalsDropdown");
+  const goalsBtn = document.getElementById("goalsBtn");
+
+  menuToggle.addEventListener("click", () => navLinks.classList.toggle("show"));
+
+  goalsBtn.addEventListener("click", (e)=>{
+    if(window.innerWidth<=900){
+      e.preventDefault();
+      goalsDropdown.classList.toggle("active");
+    }
+  });
+
+  document.addEventListener("click",(e)=>{
+    if(window.innerWidth<=900 && !navLinks.contains(e.target) && !menuToggle.contains(e.target)){
+      navLinks.classList.remove("show");
+      goalsDropdown.classList.remove("active");
+    }
+  });
+
+  window.addEventListener("resize", ()=>{
+    if(window.innerWidth>900){
+      navLinks.classList.remove("show");
+      goalsDropdown.classList.remove("active");
+    }
+  });
+</script>
+
+</body>
+</html>

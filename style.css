@@ -1,0 +1,350 @@
+html, body {
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+body {
+    margin: 0;
+    box-sizing: border-box;
+    /* padding-top: 90px; */
+    font-family: 'Cairo', sans-serif;
+    background: url('background.png') no-repeat center center fixed;
+    background-size: cover;
+    min-height:100vh;
+    display: flex;
+    flex-direction: column;
+    backdrop-filter: brightness(0.7);
+}
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+}
+@media (max-width: 768px) {
+    .nav-links {
+        width: 70%; /* بدل 240px */
+    }
+}
+
+/* الشريط العلوي */
+.navbar {
+    background:#085A87;
+    backdrop-filter: blur(12px) saturate(180%);
+    box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+    padding:14px 25px;
+    padding: 10px 5px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* القوائم يمين */
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    padding: 12px 24px;
+    border-radius: 14px;
+    transition: 0.35s ease;
+    background: #1B4680;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 4px;
+    right: 16px;
+    width: 0;
+    height: 2px;
+    background: #f4c430;
+    transition: 0.3s;
+    border-radius: 5px;
+}
+
+.nav-links a:hover {
+    background: rgba(244,196,48,0.2);
+    border-color: rgba(244,196,48,0.5);
+    color: #ffe7a0;
+    transform: translateY(-2px) scale(1.03);
+}
+
+.nav-links a:hover::after {
+    width: 60%;
+}
+
+/* الأيقونة + النص يسار */
+.left-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.left-box span {
+    background: #1B4680;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative;
+}
+
+.left-box span::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 14px;
+    width: 0;
+    height: 2px;
+    background: #f4c430;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.left-box span:hover {
+    background: rgba(244,196,48,0.18);
+    border-color: rgba(244,196,48,0.45);
+    color: #ffe7a0;
+    box-shadow: 0 0 12px rgba(244,196,48,0.45);
+    letter-spacing: 1px;
+}
+
+.left-box span:hover::after {
+    width: 60%;
+}
+
+.left-box .icon {
+    background: #1B4680;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    font-size: 22px;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.left-box .icon:hover {
+    background: rgba(244,196,48,0.2);
+    border-color: rgba(244,196,48,0.45);
+    color: #ffe28c;
+    box-shadow: 0 0 12px rgba(244,196,48,0.45);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* لما الشاشة تصغر */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 8px 10px;
+    }
+
+    .left-box span {
+        font-size: 16px;
+        padding: 6px 10px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .menu-toggle.active i {
+        transform: rotate(90deg);
+        transition: 0.3s;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: rgba(0,0,0,0.9);
+        width: 240px;
+        height: 100vh;
+        flex-direction: column;
+        gap: 15px;
+        padding: 25px 15px;
+        border-left: 1px solid rgba(255,255,255,0.12);
+        transform: translateX(100%);
+        transition: 0.35s ease-in-out;
+    }
+
+    .nav-links.open {
+        transform: translateX(0);
+    }
+
+    .nav-links a {
+        width: 100%;
+        text-align: right;
+        padding: 10px 12px;
+        border-radius: 8px;
+    }
+}
+
+/* ============================ */
+/*      البوكس الجديد          */
+/* ============================ */
+
+.main-card {
+    width: 78%;
+    margin: 180px auto;
+    background: rgba(0, 45, 65, 0.65);
+    padding: 45px 50px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+}
+
+/* ===== النص ===== */
+
+.card-text {
+    width: 60%;
+    text-align: center;
+    color: white;
+}
+
+.card-text h2 {
+    font-size: 38px;
+    font-weight: 700;
+    color: #f4c430;
+    margin: 0 0 10px;
+}
+
+.card-text h3 {
+    font-size: 22px;
+    color: #b7e3ff;
+    margin: 0 0 15px;
+}
+
+.card-text p {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #e8f7ff;
+}
+
+/* ===== الصورة الدائرية بإطار أصفر كما في الصورة ===== */
+.card-photo {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* الإطار الدائري */
+.photo-circle {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 6px solid #f4c430;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 20px rgba(244,196,48,0.45);
+    overflow: hidden; /* مهم جداً */
+}
+
+/* الصورة نفسها */
+.photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* يظبط القص */
+    border-radius: 50%;
+}
+
+/* .card-photo {
+    width: 35%;
+    display: flex;
+    justify-content: center;
+}
+
+.photo-circle {
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 6px solid #f4c430;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 0 20px rgba(244,196,48,0.45);
+}
+
+.photo-circle img {
+    width: 80%;
+    border-radius: 50%;
+} */
+
+/* ===== موبايل ===== */
+
+/* @media (max-width: 768px) {
+
+    .main-card {
+        flex-direction: column;
+        width: 92%;
+        padding: 30px 20px;
+        text-align: center;
+    }
+
+    .card-text {
+        width: 100%;
+    }
+
+    .card-photo {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .photo-circle {
+        width: 200px;
+        height: 200px;
+    }
+} */
+ @media (max-width: 768px) {
+
+    .main-card {
+        flex-direction: column-reverse; /* بدل column */
+        width: 92%;
+        padding: 30px 20px;
+        text-align: center;
+        margin: 120px auto; /* يقلل المسافة الكبيرة */
+    }
+
+    .card-text h2 {
+        font-size: 22px;
+    }
+
+    .card-text p {
+        font-size: 14px;
+    }
+}

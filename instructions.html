@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>صفحة التعليمات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: url('background.png') no-repeat center center fixed;
+    background-size: cover;
+    padding-top: 90px;
+    overflow-x: hidden;
+}
+
+/* ---------------------------- Navbar ---------------------------- */
+.navbar{
+    width: 100%;
+    background: #0b4a78;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-links{
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a{
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 18px;
+    background: #0d5e99;
+    transition: 0.3s;
+}
+
+.nav-links a:hover{
+    background: #0a4168;
+}
+
+/* أيقونة + نص يسار */
+.left-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.left-box span {
+    background: #1B4680;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+}
+
+.left-box .icon {
+    background: #1B4680;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 22px;
+}
+
+/* زرار المينيو للموبايل */
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* ---------------------------- Instructions Box ---------------------------- */
+.instructions-box{
+    width: 80%;
+    margin: 140px auto;
+    background: rgba(0, 0, 0, 0.55);
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    color:white;
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn{
+    from{ opacity:0; transform:translateY(20px); }
+    to{ opacity:1; transform:translateY(0); }
+}
+
+.instructions-box * {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s forwards;
+    transition: transform 0.3s, color 0.3s, background 0.3s;
+}
+
+.instructions-box *:hover {
+    transform: translateX(-5px);
+    color: #ffe28c;
+}
+
+.instructions-box ul li:hover {
+    background: rgba(255,255,0,0.1);
+    border-radius: 8px;
+    padding-left: 10px;
+}
+
+.instructions-box ul li::before{
+    content:"•";
+    position: absolute;
+    right:-18px;
+    color:#ffd44d;
+    font-size:24px;
+    top:-3px;
+    transition: 0.3s ease-in-out;
+}
+
+.instructions-box ul li:hover::before{
+    color: #f4c430;
+    transform: scale(1.5);
+}
+
+.page-title{
+    text-align:center;
+    font-size:35px;
+    font-weight:bold;
+    color:#ffd44d;
+    margin-bottom:40px;
+    border-bottom:3px solid #ffd44d;
+    padding-bottom:10px;
+}
+
+.section-title{
+    font-size:26px;
+    color:#ffd44d;
+    margin-top:25px;
+    margin-bottom:10px;
+    border-right:5px solid #ffd44d;
+    padding-right:10px;
+    font-weight:bold;
+}
+
+p, ul{
+    font-size:20px;
+    line-height:35px;
+}
+
+hr{
+    border: 1px solid #ffffff40;
+    margin: 30px 0;
+}
+
+@keyframes fadeInUp {
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+
+/* زرار المينيو */
+.menu-toggle{
+    display:none;
+    background:none;
+    border:none;
+    color:white;
+    font-size:24px;
+    cursor:pointer;
+}
+
+/* تحسين توزيع النافبار */
+.navbar{
+    padding:15px 20px;
+    box-sizing:border-box;
+}
+
+/* ================= موبايل ================= */
+@media(max-width:768px){
+
+    .menu-toggle{
+        display:block;
+    }
+
+    /* القائمة الجانبية */
+    .nav-links{
+        position:fixed;
+        top:0;
+        right:0;
+        width:250px;
+        height:100vh;
+        background:rgba(0,0,0,0.95);
+        flex-direction:column;
+        padding:80px 20px;
+        gap:15px;
+        transform:translateX(100%);
+        transition:0.3s;
+        z-index:999;
+    }
+
+    .nav-links.open{
+        transform:translateX(0);
+    }
+
+    .nav-links a{
+        width:100%;
+        text-align:right;
+        font-size:16px;
+    }
+
+    /* خلي اللوجو أقصى الشمال */
+    .left-box{
+        position:absolute;
+        left:15px;
+    }
+
+    /* تحسين البوكس */
+    .instructions-box{
+        width:92%;
+        padding:25px 15px;
+        margin:120px auto;
+    }
+
+    .page-title{
+        font-size:22px;
+    }
+
+    .section-title{
+        font-size:20px;
+    }
+
+    p, ul{
+        font-size:16px;
+        line-height:26px;
+    }
+}
+</style>
+</head>
+
+<body>
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <!-- زرار المينيو -->
+<button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="nav-links">
+        <a href="modules.html">الموديولات</a>
+        <a href="goals.html">الاهداف</a>
+        <a href="activities.html">الأنشطة</a>
+        <a href="exam.html">الاختبار</a>
+        <a href="skills.html">المهارات</a>
+        <a href="instructions.html">التعليمات</a>
+        <a href="contact us.html">التواصل</a>
+        <a href="index.html">الصفحة الرئيسية</a>
+    </div>
+
+    <div class="left-box">
+        <span>website</span>
+        <span class="icon"><i class="fa-solid fa-globe"></i></span>
+    </div>
+
+</div>
+
+<!-- CONTENT -->
+<div class="instructions-box">
+
+    <div class="page-title">التعليمات العامة للموقع</div>
+
+    <div class="section-title">أولًا: تعليمات عامة لاستخدام الموقع</div>
+    <p>
+        يهدف الموقع إلى توفير محتوى تعليمي مبسط وواضح لمساعدة المستخدمين على تعلم برنامج الفليب خطوة بخطوة.<br>
+        يُنصح بتصفح الموقع باستخدام جهاز كمبيوتر للحصول على أفضل جودة عرض، مع إمكانية استخدام الهاتف.<br>
+    </p>
+
+    <hr>
+
+    <div class="section-title">ثانيًا: كيفية التنقل داخل الموقع</div>
+    <p>
+        استخدم القائمة الرئيسية الموجودة أعلى الصفحة للانتقال بين الأقسام المختلفة (الموديولات – الأهداف – الأنشطة – الاختبار – المهارات – التعليمات – تواصل معنا).<br>
+        اضغط على عنوان أي درس لفتحه وعرض محتواه بشكل كامل.<br>
+        يمكنك العودة للقائمة الرئيسية في أي وقت من خلال الضغط على الصفحة الرئيسية.
+    </p>
+
+    <hr>
+
+    <div class="section-title">ثالثًا: كيفية استخدام قسم الموديولات</div>
+    <p>يحتوي كل موديول على عنوان رئيسي يوضح موضوعه التعليمي، ويتضمن:</p>
+    <ul>
+        <li>نص شرح للمحتوى.</li>
+        <li>صورة توضيحية.</li>
+        <li>فيديو تعليمي مرتبط بالدرس.</li>
+    </ul>
+    <p>ويمكنك التنقل بين عناصر الموديول بسهولة باستخدام أزرار التنقل داخل الصفحة.</p>
+
+    <hr>
+
+    <div class="section-title">رابعًا: قسم الأنشطة</div>
+    <p>يحتوي هذا القسم على أنشطة متنوعة منها:</p>
+    <ul>
+        <li>اختيار من متعدد (MCQ)</li>
+        <li>صح وخطأ</li>
+        <li>أسئلة تطبيقية تعتمد على تنفيذ خطوات داخل البرنامج</li>
+    </ul>
+
+    <hr>
+
+    <div class="section-title">خامسًا: التسجيل وتسجيل الدخول</div>
+    <p>
+        يمكنك إنشاء حساب للحصول على مميزات مثل حفظ تقدمك في الشروحات.<br>
+        عند التسجيل يجب إدخال بيانات صحيحة (الاسم – البريد الإلكتروني – كلمة المرور).<br>
+        في حالة نسيان كلمة المرور يمكنك استعادتها بسهولة.
+    </p>
+
+    <hr>
+
+    <div class="section-title">سادسًا: الدعم الفني</div>
+    <p>
+        إذا واجهت أي مشكلة مثل:<br>
+        - عدم ظهور الصور<br>
+        - تعطل الفيديو<br>
+        - مشكلة في تسجيل الدخول<br><br>
+        يمكنك التواصل مع الدعم عبر صفحة "اتصل بنا".
+    </p>
+
+    <hr>
+
+    <div class="section-title">سابعًا: المتصفحات الموصى بها</div>
+    <p>
+        يفضل استخدام أحدث إصدار من:<br>
+        Chrome – Edge – Firefox<br>
+        لضمان تشغيل الدروس بشكل أفضل.
+    </p>
+
+    <hr>
+
+    <div class="section-title">ثامنًا: سياسة الاستخدام</div>
+    <ul>
+        <li>يُمنع نسخ المحتوى بدون إذن.</li>
+        <li>الموقع مخصص للأغراض التعليمية فقط.</li>
+        <li>مخالفة الشروط قد تؤدي لحظر الحساب.</li>
+    </ul>
+
+    <hr>
+
+    <div class="section-title">تاسعًا: التحديثات</div>
+    <p>يتم تحديث المحتوى بشكل دوري وإضافة دروس جديدة.</p>
+
+</div>
+
+<!-- JavaScript -->
+<script>
+function toggleMenu(){
+    const nav = document.querySelector('.nav-links');
+    nav.classList.toggle('open');
+}
+
+</script>
+
+</body>
+</html>

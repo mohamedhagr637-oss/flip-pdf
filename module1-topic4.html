@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>استعراض المشاريع الجاهزة</title>
+
+  <!-- الخطوط والأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: url('background.png') no-repeat center center fixed;
+      background-size: cover;
+      padding-top: 90px;
+      overflow-x: hidden;
+    }
+
+    .modules-box{
+        width: 75%;
+        margin: 140px auto;
+        background: rgba(0,0,0,0.55);
+        padding: 40px;
+        border-radius: 22px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 25px rgba(0,0,0,0.4);
+        animation: fadeIn 1s ease-in-out;
+        color:white;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    .modules-title{
+        text-align:center;
+        font-size: 34px;
+        font-weight:bold;
+        margin-bottom:25px;
+        color:#ffd44d;
+        letter-spacing: 1px;
+    }
+
+    h3{
+        color:#ffd44d;
+        margin-top:30px;
+        font-size:23px;
+        border-right:5px solid #ffd44d;
+        padding-right:10px;
+    }
+
+    p{
+        font-size:18px;
+        line-height: 30px;
+        margin-bottom:20px;
+    }
+
+    ul{
+        font-size:18px;
+        line-height: 36px;
+        padding-right:25px;
+    }
+
+    ul li{
+        margin-bottom:12px;
+        position: relative;
+    }
+
+    ul li::before{
+        content:"•";
+        position: absolute;
+        right:-18px;
+        color:#ffd44d;
+        font-size:24px;
+        top:-3px;
+    }
+
+    .navbar{
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(27,70,128,0.85);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        /* padding: 15px 50px; */
+         padding: 15px 25px;
+         box-sizing: border-box;
+        z-index: 10000;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+    }
+
+    .navbar .nav-links a, .dropbtn{
+        color: white;
+        text-decoration: none;
+        margin: 0 10px;
+        font-size: 18px;
+    }
+
+    .navbar .nav-links a:hover, .sub-dropdown:hover > .sub-title, .dropbtn:hover{
+        color: #ffd44d;
+    }
+
+    .nav-links{
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .left-box{
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color:white;
+        font-size:18px;
+    }
+
+    .dropdown{
+        position:relative;
+    }
+
+    .dropbtn{
+        background:#1B4680;
+        padding:12px 20px;
+        border-radius:12px;
+        cursor:pointer;
+        display:block;
+        font-size:20px;
+        border:1px solid rgba(255,255,255,0.15);
+    }
+
+    .dropdown-content{
+        display:none;
+        position:absolute;
+        background:#1B4680;
+        min-width:230px;
+        border-radius:12px;
+        padding:8px 0;
+        top:55px;
+        z-index:1000;
+    }
+
+    .dropdown:hover .dropdown-content{
+        display:block;
+    }
+
+    .sub-dropdown{
+        position:relative;
+        padding:10px 15px;
+        color:white;
+        cursor:pointer;
+    }
+
+    .sub-dropdown:hover{
+        background:#ffd44d;
+        color:black;
+    }
+
+    .sub-content{
+        display:none;
+        position:absolute;
+        right:100%;
+        top:0;
+        background:#1B4680;
+        min-width:220px;
+        border-radius:12px;
+        padding:8px 0;
+    }
+
+    .sub-dropdown:hover .sub-content{
+        display:block;
+    }
+
+    .sub-title{
+        display:block;
+        padding:10px 15px;
+        color:white;
+        cursor:pointer;
+    }
+
+    .sub-title:hover{
+        background:#ffd44d;
+        color:black;
+    }
+
+    .sub-content-3{
+        display:none;
+        position:absolute;
+        right:100%;
+        top:0;
+        background:rgba(0,0,0,0.92);
+        min-width:200px;
+        border-radius:12px;
+    }
+
+    .sub-content:hover .sub-content-3{
+        display:block;
+    }
+
+    .sub-content-3 a{
+        display:block;
+        padding:10px 15px;
+        color:white;
+        text-decoration:none;
+    }
+
+    .sub-content-3 a:hover{
+        background:#ffd44d;
+        color:black;
+    }
+
+    .module-image{
+        display: block;
+        margin: 20px auto;
+        max-width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .checkmark{
+        color: #ffd44d;
+        font-weight: bold;
+        margin-left:5px;
+    }
+    
+    /* صندوق الصورة + الفيديو */
+.media-box{
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    align-items: center;
+    margin: 30px 0;
+    flex-wrap: wrap; /* علشان الموبايل */
+}
+
+/* الصورة */
+.module-image{
+    width: 48%;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* الفيديو */
+.module-video{
+    width: 48%;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+/* الأيقونة + النص يسار */
+.left-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.left-box span {
+    background: #1B4680;
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: white;
+    font-size: 20px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+    position: relative;
+}
+
+.left-box span::after {
+    content: "";
+    position: absolute;
+    bottom: 6px;
+    left: 14px;
+    width: 0;
+    height: 2px;
+    background: #f4c430;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.left-box span:hover {
+    background: rgba(244,196,48,0.18);
+    border-color: rgba(244,196,48,0.45);
+    color: #ffe7a0;
+    box-shadow: 0 0 12px rgba(244,196,48,0.45);
+    letter-spacing: 1px;
+}
+
+.left-box span:hover::after {
+    width: 60%;
+}
+
+.left-box .icon {
+    background: #1B4680;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    font-size: 22px;
+    transition: 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.left-box .icon:hover {
+    background: rgba(244,196,48,0.2);
+    border-color: rgba(244,196,48,0.45);
+    color: #ffe28c;
+    box-shadow: 0 0 12px rgba(244,196,48,0.45);
+}
+
+@media(max-width:768px){
+    .menu-toggle {
+        display: block;
+        background:none;
+        border:none;
+        color:white;
+        font-size:22px;
+        cursor:pointer;
+    }
+
+    .nav-links {
+        position: absolute;
+        top:60px;
+        right:0;
+        background: rgba(0,0,0,0.85);
+        width:220px;
+        height:100vh;
+        flex-direction: column;
+        gap:15px;
+        padding:25px 15px;
+        transform: translateX(100%);
+        transition: 0.3s;
+    }
+
+    .nav-links.open {
+        transform: translateX(0);
+    }
+
+    .nav-links a {
+        width:100%;
+        text-align:right;
+    }
+}
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<!-- زرار الموبايل -->
+    <button class="menu-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="nav-links" id="navLinks">
+
+        <div class="dropdown">
+            <span class="dropbtn">الموديولات ▾</span>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">الموديول الأول ▸
+                    <div class="sub-content">
+                        <span class="sub-title">  مقدمه عن برنامج  flip pdf professional ▸</span>
+                        <div class="sub-content-3">
+                            <a href="module1-topic1.html"> التعرف بالبرنامج ووظائفه الاساسيه</a>
+                            <a href="module1-topic2.html">  واجهه المستخدم الرئيسيه ومكوناتها</a>
+                            <a href="module1-topic3.html"> مميزات البرنامج وخصائصه</a>
+                            <a href="module1-topic4.html"> استعراض مشاريع جاهزه</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-dropdown">الموديول الثاني ▸
+                    <div class="sub-content">
+                        <span class="sub-title">انشاء مشروع جديد ▸</span>
+                        <div class="sub-content-3">
+                            <a href="#"> فتح مشروع جديد new project</a>
+                            <a href="#">  استيراد ملف pdf من الجهاز </a>
+                            <a href="#">تحديد الصفحات واعدادها</a>
+                            <a href="#">  اعداد الغلاف hard cover</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-dropdown">الموديول الثالث ▸
+                    <div class="sub-content">
+                        <span class="sub-title"> اعداد اللغه واتجاه الصفحات ▸</span>
+                        <div class="sub-content-3">
+                            <a href="#"> تغيير اتجاه الصفحات الي اليمين</a>
+                            <a href="#">ضبط اعدادات اللغه الي العربيه </a>
+                            <a href="#">تفعيل الخيارات المخصصه للكتب العربيه </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sub-dropdown">الموديول الرابع ▸
+                    <div class="sub-content">
+                        <span class="sub-title"> الفهرس ▸</span>
+                        <div class="sub-content-3">
+                            <a href="#"> اضافه الفهارس</a>
+                            <a href="#">ربط العناوين بالصفحات </a>
+                            <a href="#">تعديل وترتيب الفهارس </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="goals.html">الاهداف</a>
+        <a href="activities.html">الانشطه</a>
+        <a href="exam.html">الاختبار</a>
+        <a href="skills.html">المهارات</a>
+        <a href="instructions.html">التعليمات</a>
+        <a href="contact us.html">التواصل</a>
+        <a href="index.html">الرئيسية</a>
+
+    </div>
+
+    <div class="left-box">
+        <span>website</span>
+      <span class="icon"><i class="fa-solid fa-globe"></i></span>
+    </div>
+
+</div>
+
+<!-- ===== محتوى الموديول الرابع ===== -->
+<div class="modules-box">
+
+    <div class="modules-title">استعراض المشاريع الجاهزة</div>
+
+    <!-- صورة توضيحية -->
+<div class="media-box">
+    <img src="images/module1.topic4.jpeg" alt="Flip PDF Professional" class="module-image">
+
+    <video class="module-video" controls>
+        <source src="videos/sApp Video 2025-12-18 at 5.04.27 PM.mp4" type="video/mp4">
+        المتصفح لا يدعم تشغيل الفيديو
+    </video>
+</div>
+    <p>يُعد قسم استعراض المشاريع الجاهزة (Templates أو Examples) من أهم الأدوات في برنامج Flip PDF Professional لأنه يوفّر على المتعلّم الكثير من الوقت والمجهود، ويساعده في فهم شكل المشاريع الاحترافية قبل البدء في إنشاء مشروعه الخاص. هذا العنصر يمكّن المستخدم من رؤية نماذج حقيقية لكتب تفاعلية تم تصميمها مسبقًا، يمكن استخدامها كمرجع أو نقطة انطلاق، أو حتى التعديل عليها مباشرة.</p>
+
+    <h3>🔸 أولاً: ما المقصود بالمشاريع الجاهزة؟</h3>
+    <p>المشاريع الجاهزة هي قوالب وتصميمات معدّة مسبقًا تحتوي على صفحات منسّقة، وخلفيات، وخطوط، وأزرار، وتأثيرات حركية، ويمكن التعديل عليها بالكامل. تُعرض داخل البرنامج لتساعدك على اختيار الشكل المناسب لكتابك التفاعلي قبل البدء.</p>
+
+    <h3>🔸 لماذا نستخدم المشاريع الجاهزة؟</h3>
+    <ul>
+        <li>توفير الوقت والمجهود <span class="checkmark">✔️</span></li>
+        <li>اكتساب أفكار جاهزة للتصميم <span class="checkmark">✔️</span></li>
+        <li>سهولة التعلّم للمبتدئين <span class="checkmark">✔️</span></li>
+        <li>احترافية في العمل النهائي <span class="checkmark">✔️</span></li>
+    </ul>
+
+    <h3>🔶 أنواع المشاريع الجاهزة</h3>
+    <ul>
+        <li>مشاريع تعليمية: دروس، وحدات تعليمية، مجلات مدرسية، كتب طلابية</li>
+        <li>مشاريع تسويقية: كتالوجات منتجات، بروشورات، ملفات تعريف الشركة</li>
+        <li>مشاريع خاصة بالمناسبات: كتب تذكارية، ألبومات صور</li>
+        <li>مشاريع إبداعية: قصص، مجلات إلكترونية، عروض Visual</li>
+    </ul>
+
+    <h3>🔶 كيفية الوصول إلى المشاريع الجاهزة</h3>
+    <p>الخطوات:</p>
+    <ul>
+        <li>افتحي برنامج Flip PDF Professional.</li>
+        <li>اختاري Create New Project أو اذهبي لقائمة Templates.</li>
+        <li>ستظهر مجموعة كبيرة من القوالب الجاهزة.</li>
+        <li>اضغطي على أي قالب لعرض معاينة Preview.</li>
+        <li>لو مناسب، اضغطي Apply Template لتطبيقه على مشروعك.</li>
+    </ul>
+
+    <h3>🔶 كيف أعدّل على مشروع جاهز؟</h3>
+    <ul>
+        <li>تغيير النصوص: اضغط على أي نص → اكتب المحتوى الخاص بك.</li>
+        <li>تغيير الصور: اضغط على الصورة → Replace → اختار صورة من جهازك.</li>
+        <li>تغيير الأيقونات أو الأزرار: ضع روابط عليها أو غيّر لونها.</li>
+        <li>إضافة فيديو أو صوت: Add → Video / Audio.</li>
+        <li>تغيير الخلفية: Background → اختار صورة أو لون.</li>
+        <li>تغيير تأثيرات الحركة: Properties → Animation → اختار نوع الحركة ووقتها.</li>
+    </ul>
+
+</div>
+<script>
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("open");
+}
+</script>
+</body>
+</html>

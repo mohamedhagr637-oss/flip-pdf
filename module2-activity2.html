@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>نشاط 2 - صح وخطأ</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+
+        body {
+            font-family: "Cairo", sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('background.png') no-repeat center center fixed;
+            background-size: cover;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar{
+            width: 100%;
+            background: #0b4a78;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+        }
+
+        .menu-toggle{
+            display: none;
+            font-size: 26px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .nav-links{
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a{
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: #0d5e99;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            background: #0a4168;
+        }
+
+        /* Dropdown */
+        .dropdown { position: relative; }
+        .dropbtn { cursor: pointer; }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #0d5e99;
+            min-width: 180px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+
+        .dropdown-content.show { display: block; }
+
+        .sub-dropdown { position: relative; }
+        .sub-dropdown-content {
+            display: none;
+            position: absolute;
+            right: 180px;
+            top: 0;
+            background-color: #0d5e99;
+            min-width: 170px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.6);
+            z-index: 20;
+        }
+
+        .sub-dropdown-content.show { display: block; }
+
+        .dropdown-content a,
+        .sub-dropdown > a {
+            color: white;
+            padding: 10px 15px;
+            display: block;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .dropdown-content a:hover,
+        .sub-dropdown > a:hover {
+            background: #ffd700;
+            color: black;
+        }
+
+        /* ---------------- CONTENT BOX ---------------- */
+        .content-box{
+            width: 90%;
+            max-width: 900px;
+            margin: 150px auto 50px;
+            background: rgba(0, 0, 0, 0.55);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            color:white;
+            box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        }
+
+        .page-title{
+            text-align:center;
+            font-size:35px;
+            font-weight:bold;
+            color:#ffd44d;
+            margin-bottom:40px;
+            border-bottom:3px solid #ffd44d;
+            padding-bottom:10px;
+        }
+
+        .question-box{
+            margin-bottom:30px;
+            background: rgba(255,255,255,0.1);
+            padding:20px;
+            border-radius:15px;
+            border-right:5px solid #ffd44d;
+        }
+
+        .question-title{
+            font-size:22px;
+            color:#8ad0ff;
+            margin-bottom:10px;
+            font-weight:bold;
+        }
+
+        .answer{
+            color:#7CFC00;
+            font-weight:bold;
+        }
+
+        .wrong{
+            color:#ff5f5f;
+            font-weight:bold;
+        }
+
+        /* الأيقونة + النص يسار */
+        .left-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .left-box span {
+            background: #1B4680;
+            padding: 8px 14px;
+            border-radius: 10px;
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            transition: 0.3s ease-in-out;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .left-box span::after {
+            content: "";
+            position: absolute;
+            bottom: 6px;
+            left: 14px;
+            width: 0;
+            height: 2px;
+            background: #f4c430;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .left-box span:hover {
+            background: rgba(244,196,48,0.18);
+            border-color: rgba(244,196,48,0.45);
+            color: #ffe7a0;
+            box-shadow: 0 0 12px rgba(244,196,48,0.45);
+            letter-spacing: 1px;
+        }
+
+        .left-box span:hover::after {
+            width: 60%;
+        }
+
+        .left-box .icon {
+            background: #1B4680;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            font-size: 22px;
+            transition: 0.3s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .left-box .icon:hover {
+            background: rgba(244,196,48,0.2);
+            border-color: rgba(244,196,48,0.45);
+            color: #ffe28c;
+            box-shadow: 0 0 12px rgba(244,196,48,0.45);
+        }
+
+        /* ---------------- RESPONSIVE ---------------- */
+        @media screen and (max-width: 900px){
+            .menu-toggle { display: block; }
+            .nav-links { display: none; flex-direction: column; width: 100%; }
+            .nav-links.active { display: flex; }
+            .nav-links a { width: 100%; margin: 5px 0; }
+            .dropdown-content, .sub-dropdown-content {
+                position: relative !important;
+                right: 0;
+                top: 0;
+                min-width: 100%;
+            }
+            .sub-dropdown-content { padding-left: 15px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ---------------- NAVBAR ---------------- -->
+<div class="navbar">
+
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+    <div class="nav-links">
+        <a href="modules.html">الموديولات</a>
+        <a href="goals.html">الأهداف</a>
+
+        <div class="dropdown">
+            <a class="dropbtn" onclick="toggleDropdown(event)">الأنشطة ▾</a>
+            <div class="dropdown-content">
+                <div class="sub-dropdown">
+                    <a href="#" onclick="toggleSubDropdown(event)">الموديول الأول ▸</a>
+                    <div class="sub-dropdown-content">
+                        <a href="module1-activity1.html">نشاط 1</a>
+                        <a href="module1-activity2-tf.html">نشاط 2</a>
+                        <a href="module1-activity3.html">نشاط 3</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="#" onclick="toggleSubDropdown(event)">الموديول الثاني ▸</a>
+                    <div class="sub-dropdown-content">
+                        <a href="module2-activity1.html">نشاط 1</a>
+                        <a href="module2-activity2.html">نشاط 2</a>
+                        <a href="module2-activity3.html">نشاط 3</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="#" onclick="toggleSubDropdown(event)">الموديول الثالث ▸</a>
+                    <div class="sub-dropdown-content">
+                        <a href="module3-activity1.html">نشاط 1</a>
+                        <a href="module3-activity2.html">نشاط 2</a>
+                        <a href="module3-activity3.html">نشاط 3</a>
+                    </div>
+                </div>
+                <div class="sub-dropdown">
+                    <a href="#" onclick="toggleSubDropdown(event)">الموديول الرابع ▸</a>
+                    <div class="sub-dropdown-content">
+                        <a href="module4-activity1.html">نشاط 1</a>
+                        <a href="module4-activity2.html">نشاط 2</a>
+                        <a href="module4-activity3.html">نشاط 3</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="exam.html">الاختبار</a>
+        <a href="skills.html">المهارات</a>
+        <a href="instructions.html">التعليمات</a>
+        <a href="contact us.html">التواصل</a>
+        <a href="index.html">الصفحة الرئيسية</a>
+    </div>
+
+    <div class="left-box">
+        <span>website</span>
+        <span class="icon"><i class="fa-solid fa-globe"></i></span>
+    </div>
+
+</div>
+
+<!-- ---------------- CONTENT ---------------- -->
+<div class="content-box">
+
+    <div class="page-title">✳️ نشاط 2: صح وخطأ — الموديول الثاني</div>
+
+    <!-- السؤال 1 -->
+    <div class="question-box">
+        <div class="question-title">1) ( ) منطقة الصفحات Page Area هي المكان الذي تظهر فيه صفحات الكتاب.</div>
+        ✔ <span class="answer">صح</span>
+    </div>
+
+    <!-- السؤال 2 -->
+    <div class="question-box">
+        <div class="question-title">2) ( ) يمكن تغيير الثيم Theme من داخل الواجهة.</div>
+        ✔ <span class="answer">صح</span>
+    </div>
+
+    <!-- السؤال 3 -->
+    <div class="question-box">
+        <div class="question-title">3) ( ) شريط الأدوات Tools مخصص لإضافة الوسائط.</div>
+        ✔ <span class="answer">صح</span>
+    </div>
+
+    <!-- السؤال 4 -->
+    <div class="question-box">
+        <div class="question-title">4) ( ) زر Preview يسمح بمعاينة الكتاب قبل نشره.</div>
+        ✔ <span class="answer">صح</span>
+    </div>
+
+    <!-- السؤال 5 -->
+    <div class="question-box">
+        <div class="question-title">5) ( ) واجهة Flip PDF لا تحتوي على أي قوائم جانبية.</div>
+        ✘ <span class="wrong">خطأ</span>
+    </div>
+
+</div>
+
+<script>
+function toggleMenu(){
+    document.querySelector('.nav-links').classList.toggle('active');
+}
+
+function toggleDropdown(e){
+    e.preventDefault();
+    const dropdown = e.currentTarget.nextElementSibling;
+    dropdown.classList.toggle('show');
+}
+
+function toggleSubDropdown(e){
+    e.preventDefault();
+    const sub = e.currentTarget.nextElementSibling;
+    sub.classList.toggle('show');
+}
+
+document.addEventListener('click', function(e){
+    const dropdowns = document.querySelectorAll('.dropdown-content, .sub-dropdown-content');
+    dropdowns.forEach(d => {
+        if(!d.contains(e.target) && !d.previousElementSibling.contains(e.target)){
+            d.classList.remove('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
